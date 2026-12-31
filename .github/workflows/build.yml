@@ -1,0 +1,30 @@
+name: Build JAR
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kod
+        uses: actions/checkout@v5
+
+      - name: Pasang Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Bina dengan Maven
+        run: mvn -B clean package
+
+      - name: Muat naik JAR
+        uses: actions/upload-artifact@v6
+        with:
+          name: VoidMurderMystery
+          path: target/VoidMurderMystery-*.jar
+          if-no-files-found: error
