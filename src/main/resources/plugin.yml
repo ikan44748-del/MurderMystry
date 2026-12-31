@@ -1,0 +1,11 @@
+name: VoidMurderMystery
+version: 1.0.0
+main: my.voidmm.VoidMurderMystery
+api-version: '1.20.5'
+commands:
+  mm:
+    description: Void Murder Mystery
+    usage: /mm <join|leave|admin|start|stop|buildmap|undomap|setlobby|dummy>
+permissions:
+  voidmm.admin:
+    default: op

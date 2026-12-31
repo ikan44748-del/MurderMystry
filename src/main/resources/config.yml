@@ -1,0 +1,6 @@
+settings:
+  murderers: 1
+  detectives: 1
+  medic: true
+  duration-minutes: 5
+  auto-start-seconds: 30
